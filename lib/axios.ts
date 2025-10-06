@@ -8,7 +8,6 @@ const api = axios.create({
   },
 });
 
-// ✅ Request interceptor: add token
 api.interceptors.request.use(
   (config) => {
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
@@ -20,7 +19,6 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// ✅ Response interceptor: handle 401 errors
 api.interceptors.response.use(
   (response) => response,
   (error) => {

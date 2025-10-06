@@ -1,30 +1,25 @@
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react"
+import { Home, Inspect, UserCog, User } from "lucide-react"
 
 
 export const items = [
     {
-      title: "Home",
+      title: "الصفحة الرئيسية",
       url: "#",
       icon: Home,
     },
     {
-      title: "Inbox",
+      title: "ادارة المستخدمين",
       url: "#",
-      icon: Inbox,
+      icon: User,
     },
     {
-      title: "Calendar",
+      title: "الزيارة التفتيشية",
       url: "#",
-      icon: Calendar,
+      icon: Inspect,
     },
     {
-      title: "Search",
+      title: "أدارة المفتشين",
       url: "#",
-      icon: Search,
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: Settings,
-    },
+      icon: UserCog,
+    }
   ]
