@@ -1,14 +1,7 @@
 "use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -16,19 +9,18 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
+import { PlusCircle } from "lucide-react";
 import { z } from "zod";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { PlusCircle } from "lucide-react";
 import { AddUserSchema } from "@/types/user-management/AddUserSchema";
 import { useCreateUser } from "@/hooks/user-management/useCreateUser";
-import { useState } from "react";
+import { FormInputField } from "@/components/shared/inputs/FormInputField";
 
 const AddUser = () => {
-
+  const [open, setOpen] = useState(false);
   const { mutate, isPending } = useCreateUser();
-  const [open, setOpen] = useState(false)
 
   const form = useForm<z.infer<typeof AddUserSchema>>({
     resolver: zodResolver(AddUserSchema),
@@ -39,86 +31,71 @@ const AddUser = () => {
       password: "",
     },
   });
-  function onSubmit(values: z.infer<typeof AddUserSchema>) {
+
+  const onSubmit = (values: z.infer<typeof AddUserSchema>) => {
     mutate(values, {
-        onSuccess: () => {
-            form.reset()
-            setOpen(false)
-        }
+      onSuccess: () => {
+        form.reset();
+        setOpen(false);
+      },
     });
-  }
+  };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="cursor-pointer">
-          <PlusCircle /> اضافة مستخدم جديد
+        <Button className="cursor-pointer gap-2">
+          <PlusCircle className="size-4" />
+          إضافة مستخدم جديد
         </Button>
       </DialogTrigger>
-      <DialogContent>
+
+      <DialogContent className="sm:max-w-[600px]" dir="rtl">
         <DialogHeader className="mt-5">
-          <DialogTitle className="text-right mb-3">
-            أنشاء مستخدم جديد
+          <DialogTitle className="text-right text-xl font-semibold">
+            إنشاء مستخدم جديد
           </DialogTitle>
         </DialogHeader>
+
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <div className="flex gap-4">
-              <FormField
+              <FormInputField
                 control={form.control}
                 name="firstName"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col flex-1">
-                    <FormLabel>الاسم الاول</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label="الاسم الأول"
+                placeholder="أدخل الاسم الأول"
               />
-              <FormField
+              <FormInputField
                 control={form.control}
                 name="lastName"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col flex-1">
-                    <FormLabel>الاسم الثاني</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label="الاسم الثاني"
+                placeholder="أدخل الاسم الثاني"
               />
             </div>
+
             <div className="flex gap-4">
-              <FormField
+              <FormInputField
                 control={form.control}
                 name="email"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col flex-1">
-                    <FormLabel>البريد الالكتروني</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                type="email"
+                label="البريد الإلكتروني"
+                placeholder="example@email.com"
               />
-              <FormField
+              <FormInputField
                 control={form.control}
                 name="password"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col flex-1">
-                    <FormLabel>الرمز السري</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                type="password"
+                label="الرمز السري"
+                placeholder="••••••••"
               />
             </div>
-            <Button type="submit">أنشاء المستخدم</Button>
+
+            <div className="flex justify-end pt-4">
+              <Button type="submit" disabled={isPending} className="w-32">
+                {isPending ? "جاري الإنشاء..." : "إنشاء المستخدم"}
+              </Button>
+            </div>
           </form>
         </Form>
       </DialogContent>

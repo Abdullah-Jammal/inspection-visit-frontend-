@@ -10,31 +10,37 @@ import { SearchInput } from "@/components/shared/data-table/SearchInput"
 import AddUser from "./components/AddUser"
 
 export default function UserManagementPage() {
+  // Pagination + Search states
   const [pageNumber, setPageNumber] = useState(1)
   const [pageSize] = useState(5)
   const [search, setSearch] = useState("")
 
+  // Fetch users with React Query
   const { data, isLoading, isError, error, isFetching } = useUsers(
     pageNumber,
     pageSize,
     search
   )
 
-  const handleSearch = (val: string) => {
-    setSearch(val)
+  // Search handler (reset page when searching)
+  const handleSearch = (value: string) => {
+    setSearch(value)
     setPageNumber(1)
   }
 
+  // Loading state
   if (isLoading) {
     return (
       <DashboardLayout title="إدارة المستخدمين">
         <div className="flex items-center justify-center py-20 text-gray-500">
-          <Loader2 className="animate-spin mr-2" /> جاري تحميل البيانات...
+          <Loader2 className="animate-spin mr-2" />
+          جاري تحميل البيانات...
         </div>
       </DashboardLayout>
     )
   }
 
+  // Error state
   if (isError) {
     return (
       <DashboardLayout title="إدارة المستخدمين">
@@ -45,16 +51,21 @@ export default function UserManagementPage() {
     )
   }
 
+  // Main content
   return (
     <DashboardLayout title="إدارة المستخدمين">
-      <div className="flex justify-between">
-      <SearchInput
-        placeholder="ابحث عن المستخدم..."
-        onSearch={handleSearch}
-      />
-      <AddUser />
+      {/* 🔍 Search + Add button header */}
+      <div className="flex flex-row-reverse justify-between items-center mb-6">
+        <AddUser />
+        <SearchInput
+          placeholder="ابحث عن المستخدم..."
+          onSearch={handleSearch}
+          defaultValue={search}
+          className="w-72"
+        />
       </div>
 
+      {/* 📄 Data Table */}
       <DataTable
         columns={userColumns}
         data={data?.data ?? []}
@@ -63,7 +74,7 @@ export default function UserManagementPage() {
           totalPages: data?.metadata.totalPages ?? 1,
           totalCount: data?.metadata.totalCount ?? 0,
           pageSize,
-          onPageChange: (page) => setPageNumber(page),
+          onPageChange: setPageNumber,
           isLoading: isFetching,
         }}
       />

@@ -1,53 +1,41 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
+import { useState, useEffect } from "react"
 
 interface SearchInputProps {
   placeholder?: string
   onSearch: (value: string) => void
-  delay?: number
   defaultValue?: string
-  rtl?: boolean
-  widthClass?: string
+  className?: string
 }
 
 export function SearchInput({
-  placeholder = "ابحث...",
+  placeholder,
   onSearch,
-  delay = 500,
   defaultValue = "",
-  rtl = true,
-  widthClass = "w-72",
+  className = "",
 }: SearchInputProps) {
   const [value, setValue] = useState(defaultValue)
-  const [debouncedValue, setDebouncedValue] = useState(defaultValue)
 
-  // Debounce search value
   useEffect(() => {
-    const handler = setTimeout(() => {
-      setDebouncedValue(value)
-    }, delay)
-    return () => clearTimeout(handler)
-  }, [value, delay])
+    const delayDebounce = setTimeout(() => {
+      onSearch(value.trim())
+    }, 400) // debounce for smoother UX
 
-  // Only trigger search when debounced value actually changes
-  useEffect(() => {
-    onSearch(debouncedValue)
-  }, [debouncedValue])
+    return () => clearTimeout(delayDebounce)
+  }, [value])
 
   return (
-    <div className={`relative ${widthClass} mb-6`} dir={rtl ? "rtl" : "ltr"}>
-      <Search
-        className={`absolute ${rtl ? "right-3" : "left-3"} top-2.5 size-4 text-gray-400`}
-      />
+    <div className={`relative ${className}`} dir="rtl">
+      <Search className="absolute left-3 top-2.5 size-4 text-gray-400" />
       <Input
         type="text"
-        placeholder={placeholder}
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className={`${rtl ? "pr-8 text-right" : "pl-8 text-left"}`}
+        placeholder={placeholder}
+        className="pl-8 text-right"
       />
     </div>
   )

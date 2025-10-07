@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   Dialog,
@@ -7,63 +7,138 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Pencil } from "lucide-react";
-import { useState } from "react";
-import { useUpdateUser } from "@/hooks/user-management/useUpdateUser";
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { Pencil, Loader2 } from "lucide-react"
+import { useState } from "react"
+import { useUpdateUser } from "@/hooks/user-management/useUpdateUser"
+import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+
+const UpdateUserSchema = z.object({
+  firstName: z.string().min(2, "الاسم الأول مطلوب"),
+  lastName: z.string().min(2, "الاسم الثاني مطلوب"),
+})
 
 interface UpdateUserDialogProps {
-  userId: string;
-  currentName: string;
+  userId: string
+  currentName: string // "first last"
 }
 
 export function UpdateUserDialog({ userId, currentName }: UpdateUserDialogProps) {
-  const [open, setOpen] = useState(false);
-  const [fullName, setFullName] = useState(currentName);
-  const { mutate: updateUser, isPending } = useUpdateUser();
+  const [open, setOpen] = useState(false)
+  const { mutate: updateUser, isPending } = useUpdateUser()
 
-  const handleSave = () => {
+  // Split current full name into first + last
+  const [firstName, lastName] = currentName.split(" ")
+
+  const form = useForm<z.infer<typeof UpdateUserSchema>>({
+    resolver: zodResolver(UpdateUserSchema),
+    defaultValues: {
+      firstName: firstName ?? "",
+      lastName: lastName ?? "",
+    },
+  })
+
+  const handleSubmit = (values: z.infer<typeof UpdateUserSchema>) => {
     updateUser(
-      { id: userId, fullName },
+      { id: userId, firstName: values.firstName, lastName: values.lastName },
       {
-        onSuccess: () => setOpen(false),
+        onSuccess: () => {
+          form.reset()
+          setOpen(false)
+        },
       }
-    );
-  };
+    )
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
+      {/* Trigger Button */}
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" className="text-blue-600 hover:text-blue-800">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="text-blue-600 hover:text-blue-800 cursor-pointer"
+        >
           <Pencil className="size-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent dir="rtl">
+
+      {/* Dialog Content */}
+      <DialogContent dir="rtl" className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle>تعديل المستخدم</DialogTitle>
+          <DialogTitle className="text-right text-lg font-semibold">
+            تعديل بيانات المستخدم
+          </DialogTitle>
         </DialogHeader>
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            الاسم الكامل
-          </label>
-          <input
-            type="text"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-transparent p-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
-        <DialogFooter className="pt-4">
-          <Button
-            onClick={handleSave}
-            disabled={isPending}
-            className="bg-blue-600 hover:bg-blue-700 text-white"
-          >
-            {isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
-          </Button>
-        </DialogFooter>
+
+        {/* Form */}
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+            {/* الاسم الأول والثاني */}
+            <div className="flex gap-4">
+              <FormField
+                control={form.control}
+                name="firstName"
+                render={({ field }) => (
+                  <FormItem className="text-right flex-1">
+                    <FormLabel>الاسم الأول</FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        placeholder="أدخل الاسم الأول"
+                        className="text-right"
+                        disabled={isPending}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="lastName"
+                render={({ field }) => (
+                  <FormItem className="text-right flex-1">
+                    <FormLabel>الاسم الثاني</FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        placeholder="أدخل الاسم الثاني"
+                        className="text-right"
+                        disabled={isPending}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <DialogFooter className="pt-4 flex justify-end">
+              <Button
+                type="submit"
+                disabled={isPending}
+                className="bg-blue-600 hover:bg-blue-700 text-white w-32"
+              >
+                {isPending ? (
+                  <>
+                    <Loader2 className="animate-spin size-4 ml-2" />
+                    جاري الحفظ...
+                  </>
+                ) : (
+                  "حفظ التغييرات"
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

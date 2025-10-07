@@ -52,7 +52,10 @@ export const userColumns: ColumnDef<User>[] = [
 
       return (
         <div>
-          <UpdateUserDialog userId={user.id} currentName={user.fullName} />
+        <UpdateUserDialog
+          userId={user.id}
+          currentName={user.fullName}
+        />
 
           <ConfirmDialog
             title="تأكيد الحذف"

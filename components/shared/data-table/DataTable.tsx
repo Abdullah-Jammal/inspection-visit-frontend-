@@ -42,8 +42,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="w-full">
-      {/* Table */}
-      <div className="w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+      <div className="w-full overflow-x-auto rounded-xs border border-gray-200 dark:border-gray-800 shadow-sm">
         <Table className="w-full text-sm">
           <TableHeader className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -103,7 +102,6 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
 
-      {/* Pagination */}
       {pagination && (
         <div className="mt-6" dir="rtl">
           <DataTablePagination

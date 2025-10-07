@@ -6,6 +6,7 @@
 html {
   direction: rtl;
   text-align: right;
+  scroll-behavior: smooth;
 }
 
 @theme inline {

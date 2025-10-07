@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button"
+import { DashboardLayout } from "@/components/shared/DashboardLayout"
 
-export default function Home() {
+export default function UsersPage() {
   return (
-    <div>
-      <Button>Click me</Button>
-    </div>
-  );
+    <DashboardLayout title="الصفحة الرئيسية">
+      الصفحة الرئيسية
+    </DashboardLayout>
+  )
 }
