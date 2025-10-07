@@ -52,8 +52,8 @@ export function DataTablePagination({
             onClick={() => onPageChange(page)}
             className={`w-8 h-8 text-sm ${
               currentPage === page
-                ? "bg-blue-600 text-white hover:bg-blue-700"
-                : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                ? ""
+                : "dark:hover:bg-gray-800"
             }`}
           >
             {page}

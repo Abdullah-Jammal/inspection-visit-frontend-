@@ -7,6 +7,7 @@ import { Loader2 } from "lucide-react"
 import { useUsers } from "@/hooks/user-management/useUsers"
 import { DashboardLayout } from "@/components/shared/DashboardLayout"
 import { SearchInput } from "@/components/shared/data-table/SearchInput"
+import AddUser from "./components/AddUser"
 
 export default function UserManagementPage() {
   const [pageNumber, setPageNumber] = useState(1)
@@ -20,7 +21,6 @@ export default function UserManagementPage() {
   )
 
   const handleSearch = (val: string) => {
-    // ✅ Only reset pagination if search text actually changed
     setSearch(val)
     setPageNumber(1)
   }
@@ -47,10 +47,13 @@ export default function UserManagementPage() {
 
   return (
     <DashboardLayout title="إدارة المستخدمين">
+      <div className="flex justify-between">
       <SearchInput
         placeholder="ابحث عن المستخدم..."
         onSearch={handleSearch}
       />
+      <AddUser />
+      </div>
 
       <DataTable
         columns={userColumns}
