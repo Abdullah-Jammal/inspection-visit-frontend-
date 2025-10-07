@@ -10,25 +10,21 @@ import { SearchInput } from "@/components/shared/data-table/SearchInput"
 import AddUser from "./components/AddUser"
 
 export default function UserManagementPage() {
-  // Pagination + Search states
   const [pageNumber, setPageNumber] = useState(1)
   const [pageSize] = useState(5)
   const [search, setSearch] = useState("")
 
-  // Fetch users with React Query
   const { data, isLoading, isError, error, isFetching } = useUsers(
     pageNumber,
     pageSize,
     search
   )
 
-  // Search handler (reset page when searching)
   const handleSearch = (value: string) => {
     setSearch(value)
     setPageNumber(1)
   }
 
-  // Loading state
   if (isLoading) {
     return (
       <DashboardLayout title="إدارة المستخدمين">
@@ -40,7 +36,6 @@ export default function UserManagementPage() {
     )
   }
 
-  // Error state
   if (isError) {
     return (
       <DashboardLayout title="إدارة المستخدمين">
@@ -51,10 +46,8 @@ export default function UserManagementPage() {
     )
   }
 
-  // Main content
   return (
     <DashboardLayout title="إدارة المستخدمين">
-      {/* 🔍 Search + Add button header */}
       <div className="flex flex-row-reverse justify-between items-center mb-6">
         <AddUser />
         <SearchInput
@@ -65,7 +58,6 @@ export default function UserManagementPage() {
         />
       </div>
 
-      {/* 📄 Data Table */}
       <DataTable
         columns={userColumns}
         data={data?.data ?? []}

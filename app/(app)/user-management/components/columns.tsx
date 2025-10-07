@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ColumnDef } from "@tanstack/react-table";
 import { useDeleteUser } from "@/hooks/user-management/useDeleteUser";
 import { Trash2 } from "lucide-react";
+import { RoleDropdown } from "./RoleDropdown";
 
 export type User = {
   id: string;
@@ -25,19 +26,11 @@ export const userColumns: ColumnDef<User>[] = [
   },
   {
     accessorKey: "roles",
-    header: "الادوار",
-    cell: ({ row }) => (
-      <div className="flex flex-wrap gap-1">
-        {row.original.roles.map((role) => (
-          <span
-            key={role}
-            className="rounded-md bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
-          >
-            {role}
-          </span>
-        ))}
-      </div>
-    ),
+    header: "الأدوار",
+    cell: ({ row }) => {
+      const user = row.original
+      return <RoleDropdown userId={user.id} roles={user.roles} />
+    },
   },
   {
     id: "actions",

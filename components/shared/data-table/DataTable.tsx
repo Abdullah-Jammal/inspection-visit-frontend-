@@ -1,7 +1,5 @@
 "use client"
-
 import {
-  ColumnDef,
   flexRender,
   getCoreRowModel,
   useReactTable,
@@ -15,19 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { DataTablePagination } from "./DataTablePagination"
-
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[]
-  data: TData[]
-  pagination?: {
-    currentPage: number
-    totalPages: number
-    totalCount?: number
-    pageSize?: number
-    onPageChange: (page: number) => void
-    isLoading?: boolean
-  }
-}
+import { DataTableProps } from "@/types/data-table/DataTableProps"
 
 export function DataTable<TData, TValue>({
   columns,
@@ -39,7 +25,6 @@ export function DataTable<TData, TValue>({
     columns,
     getCoreRowModel: getCoreRowModel(),
   })
-
   return (
     <div className="w-full">
       <div className="w-full overflow-x-auto rounded-xs border border-gray-200 dark:border-gray-800 shadow-sm">
@@ -63,7 +48,6 @@ export function DataTable<TData, TValue>({
               </TableRow>
             ))}
           </TableHeader>
-
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, i) => (
@@ -101,7 +85,6 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-
       {pagination && (
         <div className="mt-6" dir="rtl">
           <DataTablePagination
