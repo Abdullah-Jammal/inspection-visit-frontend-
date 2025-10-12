@@ -25,6 +25,7 @@ export function DataTable<TData, TValue>({
     columns,
     getCoreRowModel: getCoreRowModel(),
   })
+
   return (
     <div className="w-full">
       <div className="w-full overflow-x-auto rounded-xs border border-gray-200 dark:border-gray-800 shadow-sm">

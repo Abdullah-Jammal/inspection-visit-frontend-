@@ -17,22 +17,17 @@ import { Input } from "@/components/ui/input"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-
-const UpdateUserSchema = z.object({
-  firstName: z.string().min(2, "الاسم الأول مطلوب"),
-  lastName: z.string().min(2, "الاسم الثاني مطلوب"),
-})
+import { UpdateUserSchema } from "@/types/user-management/UpdateUserSchema"
 
 interface UpdateUserDialogProps {
   userId: string
-  currentName: string // "first last"
+  currentName: string
 }
 
-export function UpdateUserDialog({ userId, currentName }: UpdateUserDialogProps) {
+export function UpdateDialog({ userId, currentName }: UpdateUserDialogProps) {
   const [open, setOpen] = useState(false)
   const { mutate: updateUser, isPending } = useUpdateUser()
 
-  // Split current full name into first + last
   const [firstName, lastName] = currentName.split(" ")
 
   const form = useForm<z.infer<typeof UpdateUserSchema>>({

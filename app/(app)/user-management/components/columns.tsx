@@ -1,7 +1,7 @@
 "use client";
 
 import { ConfirmDialog } from "@/components/shared/confirmation-button/ConfirmDialog";
-import { UpdateUserDialog } from "@/components/shared/confirmation-button/UpdateUserDialog";
+import { UpdateDialog } from "@/app/(app)/user-management/components/UpdateDialog";
 import { Button } from "@/components/ui/button";
 import { ColumnDef } from "@tanstack/react-table";
 import { useDeleteUser } from "@/hooks/user-management/useDeleteUser";
@@ -45,7 +45,7 @@ export const userColumns: ColumnDef<User>[] = [
 
       return (
         <div>
-        <UpdateUserDialog
+        <UpdateDialog
           userId={user.id}
           currentName={user.fullName}
         />

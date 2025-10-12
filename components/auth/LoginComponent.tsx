@@ -16,7 +16,7 @@ import { loginSchema } from "@/types/auth/LoginSchema";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useLogin } from "@/hooks/Auth/useLogin";
+import { useLogin } from "@/hooks/auth/useLogin";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
