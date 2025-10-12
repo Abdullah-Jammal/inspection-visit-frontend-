@@ -1,16 +1,23 @@
-"use client"
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
 
-import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Control, FieldValues, Path } from "react-hook-form"
+import {
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Control, Path, FieldValues } from "react-hook-form";
 
 interface FormInputFieldProps<T extends FieldValues> {
-  control: Control<T>
-  name: Path<T>
-  label: string
-  placeholder?: string
-  type?: string
-  rtl?: boolean
+  control: Control<T>;
+  name: Path<T>;
+  label: string;
+  placeholder?: string;
+  type?: string;
+  rtl?: boolean;
 }
 
 export function FormInputField<T extends FieldValues>({
@@ -23,10 +30,12 @@ export function FormInputField<T extends FieldValues>({
 }: FormInputFieldProps<T>) {
   return (
     <FormField
-      control={control}
-      name={name}
+      control={control as Control<any>} // 👈 Relax TypeScript here
+      name={name as Path<any>} // 👈 Also relax here
       render={({ field }) => (
-        <FormItem className={`flex flex-col ${rtl ? "text-right" : "text-left"} flex-1`}>
+        <FormItem
+          className={`flex flex-col ${rtl ? "text-right" : "text-left"} flex-1`}
+        >
           <FormLabel>{label}</FormLabel>
           <FormControl>
             <Input
@@ -40,5 +49,5 @@ export function FormInputField<T extends FieldValues>({
         </FormItem>
       )}
     />
-  )
+  );
 }

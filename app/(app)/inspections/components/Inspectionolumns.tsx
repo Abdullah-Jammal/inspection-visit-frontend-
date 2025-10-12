@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
@@ -5,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/shared/confirmation-button/ConfirmDialog";
 import { Trash2 } from "lucide-react";
-// import { useDeleteInspection } from "@/hooks/inspection/useDeleteInspection";
+import { useDeleteInspection } from "@/hooks/inspection/useDeleteInspection";
+import { UpdateInspectionDialog } from "./UpdateInspectionDialog";
 
 export type Inspection = {
   id: number;
@@ -31,29 +33,14 @@ export const InspectionColumns: ColumnDef<Inspection>[] = [
   {
     accessorKey: "inspectorFullName",
     header: "اسم المفتش",
-    cell: ({ getValue }) => (
-      <span className="text-gray-700 dark:text-gray-300">
-        {getValue<string>()}
-      </span>
-    ),
   },
   {
     accessorKey: "companyName",
     header: "اسم الشركة",
-    cell: ({ getValue }) => (
-      <span className="text-gray-700 dark:text-gray-300">
-        {getValue<string>()}
-      </span>
-    ),
   },
   {
     accessorKey: "companyRegistrationNumber",
     header: "رقم تسجيل الشركة",
-    cell: ({ getValue }) => (
-      <span className="text-gray-700 dark:text-gray-300">
-        {getValue<string>()}
-      </span>
-    ),
   },
   {
     accessorKey: "status",
@@ -88,11 +75,7 @@ export const InspectionColumns: ColumnDef<Inspection>[] = [
         1: "زيارة متابعة",
         2: "زيارة جديدة",
       };
-      return (
-        <span className="text-gray-700 dark:text-gray-300">
-          {typeMap[type] ?? "غير محدد"}
-        </span>
-      );
+      return <span>{typeMap[type] ?? "غير محدد"}</span>;
     },
   },
   {
@@ -100,15 +83,11 @@ export const InspectionColumns: ColumnDef<Inspection>[] = [
     header: "تاريخ الزيارة",
     cell: ({ getValue }) => {
       const date = new Date(getValue<string>());
-      return (
-        <span className="text-gray-700 dark:text-gray-300">
-          {date.toLocaleDateString("ar-IQ", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })}
-        </span>
-      );
+      return date.toLocaleDateString("ar-IQ", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
     },
   },
   {
@@ -116,13 +95,23 @@ export const InspectionColumns: ColumnDef<Inspection>[] = [
     header: "الإجراءات",
     cell: ({ row }) => {
       const inspection = row.original;
-    //   const { mutate: deleteInspection, isPending } = useDeleteInspection();
+      const { mutate: deleteInspection, isPending } = useDeleteInspection();
 
-    //   const handleDelete = () => deleteInspection(inspection.id);
+      const handleDelete = () => deleteInspection(inspection.id);
 
       return (
         <div className="flex items-center justify-end gap-2">
-          {/* <ConfirmDialog
+          <UpdateInspectionDialog
+            inspectionId={inspection.id}
+            currentData={{
+              inspectorId: 1,
+              companyId: 1,
+              status: inspection.status,
+              type: inspection.type,
+            }}
+          />
+
+          <ConfirmDialog
             title="تأكيد الحذف"
             description={`هل أنت متأكد من حذف الزيارة رقم "${inspection.inspectionNumber}"؟`}
             confirmText="تأكيد الحذف"
@@ -139,7 +128,7 @@ export const InspectionColumns: ColumnDef<Inspection>[] = [
                 <Trash2 className="size-4" />
               </Button>
             }
-          /> */}
+          />
         </div>
       );
     },
