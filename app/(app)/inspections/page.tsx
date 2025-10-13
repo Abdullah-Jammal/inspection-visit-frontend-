@@ -18,7 +18,7 @@ const page = () => {
 
   if (isLoading) {
     return (
-      <DashboardLayout title="إدارة الشركات">
+      <DashboardLayout title="إدارة الطلبات التفتيشية">
         <div className="flex items-center justify-center py-20 text-gray-500">
           <Loader2 className="animate-spin mr-2" />
           جاري تحميل البيانات...
@@ -29,7 +29,7 @@ const page = () => {
 
   if (isError) {
     return (
-      <DashboardLayout title="إدارة الشركات">
+      <DashboardLayout title="إدارة الطلبات التفتيشية">
         <div className="text-center text-red-500 py-20">
           حدث خطأ أثناء تحميل البيانات: {(error as Error).message}
         </div>
@@ -38,7 +38,7 @@ const page = () => {
   }
 
   return (
-    <DashboardLayout title="إدارة الشركات">
+    <DashboardLayout title="إدارة الطلبات التفتيشية">
       <div className="flex flex-row-reverse justify-between items-center mb-6">
         <AddInspection />
       </div>
